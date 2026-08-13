@@ -18,6 +18,10 @@
     <link rel="icon" type="image/svg+xml" href="images/logo.svg">
 
     <!-- Google Fonts: Playfair Display (Headings) & Jost (Body/UI) -->
+     <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
@@ -131,10 +135,10 @@
 
                 <li>
                     <a
-                        href="#location"
+                        href="#gallery"
                         class="nav-link"
                     >
-                        Location
+                        Gallery
                     </a>
                 </li>
 
@@ -152,9 +156,10 @@
 
             <!-- MOBILE CTA -->
             <a
-                href="#contact"
-                class="nav-mobile-cta"
-            >
+    href="#"
+    class="nav-mobile-cta whatsapp-popup-trigger"
+>
+
                 Explore Now
                 <span>↗</span>
             </a>
@@ -164,9 +169,10 @@
 
         <!-- DESKTOP CTA -->
         <a
-            href="#contact"
-            class="nav-cta"
-        >
+    href="#"
+    class="nav-cta whatsapp-popup-trigger"
+>
+
             Enquire Now
         </a>
 
@@ -190,6 +196,264 @@
 
 <!-- MOBILE OVERLAY -->
 <div class="nav-overlay"></div>
+
+
+<!-- =========================================================
+     WHATSAPP ENQUIRY POPUP
+========================================================= -->
+
+<div class="whatsapp-popup" id="whatsappPopup" aria-hidden="true">
+
+    <div class="whatsapp-popup-overlay" id="whatsappPopupOverlay"></div>
+
+    <div class="whatsapp-popup-box">
+
+        <button
+            type="button"
+            class="whatsapp-popup-close"
+            id="whatsappPopupClose"
+            aria-label="Close enquiry popup"
+        >
+            &times;
+        </button>
+
+        <div class="whatsapp-popup-icon">
+            <i class="fa-brands fa-whatsapp"></i>
+        </div>
+
+        <span class="whatsapp-popup-eyebrow">
+            QUICK ENQUIRY
+        </span>
+
+        <h2>
+            Interested in<br>
+            <span>PCube Properties?</span>
+        </h2>
+
+        <p>
+            Get project details, pricing and site visit assistance
+            directly on WhatsApp.
+        </p>
+
+        <form id="whatsappEnquiryForm">
+
+            <div class="whatsapp-form-group">
+                <input
+                    type="text"
+                    id="whatsappName"
+                    placeholder="Your Name"
+                    required
+                >
+            </div>
+
+            <div class="whatsapp-form-group">
+                <input
+                    type="tel"
+                    id="whatsappPhone"
+                    placeholder="Mobile Number"
+                    maxlength="10"
+                    required
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="whatsapp-submit-btn"
+            >
+                <i class="fa-brands fa-whatsapp"></i>
+                Enquire on WhatsApp
+            </button>
+
+        </form>
+
+        <span class="whatsapp-popup-note">
+            We respect your privacy. No spam.
+        </span>
+
+    </div>
+
+</div>
+<script>
+    /* =========================================================
+   WHATSAPP ENQUIRY POPUP
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const popup =
+        document.getElementById("whatsappPopup");
+
+    const closeBtn =
+        document.getElementById("whatsappPopupClose");
+
+    const overlay =
+        document.getElementById("whatsappPopupOverlay");
+
+    const form =
+        document.getElementById("whatsappEnquiryForm");
+
+
+    if (!popup) return;
+
+
+    /* =====================================================
+       SETTINGS
+    ===================================================== */
+
+    const POPUP_DELAY = 5 * 60 * 1000;
+    // 5 minutes = 300000 milliseconds
+
+
+    /* =====================================================
+       OPEN POPUP
+    ===================================================== */
+
+    function openWhatsappPopup() {
+
+        popup.classList.add("active");
+
+        popup.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+    }
+
+
+    /* =====================================================
+       CLOSE POPUP
+    ===================================================== */
+
+    function closeWhatsappPopup() {
+
+        popup.classList.remove("active");
+
+        popup.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+    }
+
+
+    /* =====================================================
+       AUTO OPEN AFTER 5 MINUTES
+    ===================================================== */
+
+    setTimeout(function () {
+
+        openWhatsappPopup();
+
+    }, POPUP_DELAY);
+
+
+    /* =====================================================
+       CLOSE BUTTON
+    ===================================================== */
+
+    closeBtn.addEventListener(
+        "click",
+        closeWhatsappPopup
+    );
+
+
+    /* =====================================================
+       CLICK OUTSIDE
+    ===================================================== */
+
+    overlay.addEventListener(
+        "click",
+        closeWhatsappPopup
+    );
+
+
+    /* =====================================================
+       ESCAPE KEY
+    ===================================================== */
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape" &&
+                popup.classList.contains("active")
+            ) {
+
+                closeWhatsappPopup();
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       WHATSAPP FORM
+    ===================================================== */
+
+    form.addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document
+                    .getElementById("whatsappName")
+                    .value
+                    .trim();
+
+
+            const phone =
+                document
+                    .getElementById("whatsappPhone")
+                    .value
+                    .trim();
+
+
+            if (!name || !phone) {
+                return;
+            }
+
+
+            /* =============================================
+               YOUR WHATSAPP NUMBER
+               Replace this number
+            ============================================= */
+
+            const whatsappNumber =
+                "919999999999";
+
+
+            const message =
+                "Hello PCube Properties,%0A%0A" +
+                "I am interested in your property projects.%0A%0A" +
+                "Name: " + encodeURIComponent(name) + "%0A" +
+                "Mobile: " + encodeURIComponent(phone);
+
+
+            const whatsappURL =
+                "https://wa.me/" +
+                whatsappNumber +
+                "?text=" +
+                message;
+
+
+            window.open(
+                whatsappURL,
+                "_blank"
+            );
+
+
+            closeWhatsappPopup();
+
+        }
+    );
+
+});
+</script>
 <!-- =========================================
      PCUBE PREMIUM HERO SECTION
 ========================================= -->
@@ -1211,14 +1475,14 @@
 </section>
 
 <!-- =========================================================
-     GALLERY SECTION
+     PCUBE — GALLERY SECTION
 ========================================================= -->
 
 <section class="gallery-section section" id="gallery">
 
     <div class="container">
 
-        <!-- HEADER -->
+        <!-- SECTION HEADER -->
         <div class="section-header text-center">
 
             <span class="section-eyebrow">
@@ -1237,9 +1501,13 @@
         </div>
 
 
-        <!-- GALLERY SLIDER -->
+        <!-- =================================================
+             GALLERY SLIDER
+        ================================================= -->
+
         <div class="gallery-slider-wrapper">
 
+            <!-- PREVIOUS -->
             <button
                 type="button"
                 class="gallery-nav gallery-prev"
@@ -1254,99 +1522,172 @@
                     stroke="currentColor"
                     stroke-width="2"
                 >
-                    <path d="M15 18l-6-6 6-6"/>
+                    <path d="M15 18l-6-6 6-6"></path>
                 </svg>
             </button>
 
 
-            <div class="gallery-slider" id="gallerySlider">
+            <!-- SLIDER -->
+            <div
+                class="gallery-slider"
+                id="gallerySlider"
+                tabindex="0"
+                aria-label="PCube property gallery"
+            >
 
-                <!-- IMAGE 1 -->
-                <div class="gallery-item">
+                <!-- ITEM 01 -->
+                <article class="gallery-item">
+
                     <img
                         src="images/herobg.png"
-                        alt="PCube plotted development"
+                        alt="PCube premium plotted development"
                         loading="lazy"
+                        draggable="false"
                     >
+
+                    <div class="gallery-overlay"></div>
+
                     <div class="gallery-caption">
+
                         <span>01</span>
-                        <h3>Premium Plotted Development</h3>
+
+                        <h3>
+                            Premium Plotted Development
+                        </h3>
+
                     </div>
-                </div>
+
+                </article>
 
 
-                <!-- IMAGE 2 -->
-                <div class="gallery-item">
+                <!-- ITEM 02 -->
+                <article class="gallery-item">
+
                     <img
                         src="images/imag1.webp"
-                        alt="PCube project infrastructure"
+                        alt="PCube quality infrastructure"
                         loading="lazy"
+                        draggable="false"
                     >
+
+                    <div class="gallery-overlay"></div>
+
                     <div class="gallery-caption">
+
                         <span>02</span>
-                        <h3>Quality Infrastructure</h3>
+
+                        <h3>
+                            Quality Infrastructure
+                        </h3>
+
                     </div>
-                </div>
+
+                </article>
 
 
-                <!-- IMAGE 3 -->
-                <div class="gallery-item">
+                <!-- ITEM 03 -->
+                <article class="gallery-item">
+
                     <img
                         src="images/imag2.webp"
-                        alt="PCube property surroundings"
+                        alt="PCube natural surroundings"
                         loading="lazy"
+                        draggable="false"
                     >
+
+                    <div class="gallery-overlay"></div>
+
                     <div class="gallery-caption">
+
                         <span>03</span>
-                        <h3>Natural Surroundings</h3>
+
+                        <h3>
+                            Natural Surroundings
+                        </h3>
+
                     </div>
-                </div>
+
+                </article>
 
 
-                <!-- IMAGE 4 -->
-                <div class="gallery-item">
+                <!-- ITEM 04 -->
+                <article class="gallery-item">
+
                     <img
                         src="images/imag3.webp"
-                        alt="PCube property roads"
+                        alt="PCube well planned roads"
                         loading="lazy"
+                        draggable="false"
                     >
+
+                    <div class="gallery-overlay"></div>
+
                     <div class="gallery-caption">
+
                         <span>04</span>
-                        <h3>Well Planned Roads</h3>
+
+                        <h3>
+                            Well Planned Roads
+                        </h3>
+
                     </div>
-                </div>
+
+                </article>
 
 
-                <!-- IMAGE 5 -->
-                <div class="gallery-item">
+                <!-- ITEM 05 -->
+                <article class="gallery-item">
+
                     <img
                         src="images/imag4.webp"
-                        alt="PCube plotted land"
+                        alt="PCube future ready location"
                         loading="lazy"
+                        draggable="false"
                     >
+
+                    <div class="gallery-overlay"></div>
+
                     <div class="gallery-caption">
+
                         <span>05</span>
-                        <h3>Future-Ready Locations</h3>
+
+                        <h3>
+                            Future-Ready Locations
+                        </h3>
+
                     </div>
-                </div>
+
+                </article>
 
 
-                <!-- IMAGE 6 -->
-                <div class="gallery-item">
+                <!-- ITEM 06 -->
+                <article class="gallery-item">
+
                     <img
                         src="images/imag5.webp"
-                        alt="PCube property location"
+                        alt="PCube promising property location"
                         loading="lazy"
+                        draggable="false"
                     >
+
+                    <div class="gallery-overlay"></div>
+
                     <div class="gallery-caption">
+
                         <span>06</span>
-                        <h3>Promising Locations</h3>
+
+                        <h3>
+                            Promising Locations
+                        </h3>
+
                     </div>
-                </div>
+
+                </article>
 
             </div>
 
 
+            <!-- NEXT -->
             <button
                 type="button"
                 class="gallery-nav gallery-next"
@@ -1361,14 +1702,17 @@
                     stroke="currentColor"
                     stroke-width="2"
                 >
-                    <path d="M9 18l6-6-6-6"/>
+                    <path d="M9 18l6-6 6 6"></path>
                 </svg>
             </button>
 
         </div>
 
 
-        <!-- DOTS -->
+        <!-- =================================================
+             DOTS
+        ================================================= -->
+
         <div
             class="gallery-dots"
             id="galleryDots"
@@ -1388,8 +1732,12 @@
     class="gallery-lightbox"
     id="galleryLightbox"
     aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Gallery image viewer"
 >
 
+    <!-- CLOSE -->
     <button
         type="button"
         class="gallery-lightbox-close"
@@ -1400,6 +1748,7 @@
     </button>
 
 
+    <!-- PREVIOUS -->
     <button
         type="button"
         class="gallery-lightbox-nav gallery-lightbox-prev"
@@ -1414,11 +1763,12 @@
             stroke="currentColor"
             stroke-width="2"
         >
-            <path d="M15 18l-6-6 6-6"/>
+            <path d="M15 18l-6-6 6-6"></path>
         </svg>
     </button>
 
 
+    <!-- IMAGE -->
     <div class="gallery-lightbox-content">
 
         <img
@@ -1427,14 +1777,24 @@
             id="galleryLightboxImage"
         >
 
-        <div class="gallery-lightbox-caption">
-            <span id="galleryLightboxNumber"></span>
-            <h3 id="galleryLightboxTitle"></h3>
-        </div>
+    </div>
+
+
+    <!-- CAPTION -->
+    <div class="gallery-lightbox-caption">
+
+        <span id="galleryLightboxNumber">
+            01 / 06
+        </span>
+
+        <h3 id="galleryLightboxTitle">
+            Premium Plotted Development
+        </h3>
 
     </div>
 
 
+    <!-- NEXT -->
     <button
         type="button"
         class="gallery-lightbox-nav gallery-lightbox-next"
@@ -1449,7 +1809,7 @@
             stroke="currentColor"
             stroke-width="2"
         >
-            <path d="M9 18l6-6-6-6"/>
+            <path d="M4 12h16M14 6l6 6-6 6"></path>
         </svg>
     </button>
 
@@ -2114,6 +2474,221 @@
             </div>
         </div>
     </section>
+    <!-- =========================================================
+     PCUBE — FOOTER
+========================================================= -->
+
+<footer class="pcube-footer">
+
+    <!-- TOP FOOTER -->
+    <div class="footer-main">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <!-- BRAND -->
+                <div class="footer-brand">
+
+                    <a href="#" class="footer-logo">
+                        <img
+                            src="images/logo.png"
+                            alt="PCube Properties"
+                        >
+                    </a>
+
+                    <p class="footer-description">
+                        Building better futures through thoughtfully
+                        planned properties, premium locations and
+                        trusted real-estate solutions.
+                    </p>
+
+                    <div class="footer-socials">
+
+                        <a href="#" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <a href="#" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+
+                        <a href="#" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK LINKS -->
+                <div class="footer-column">
+
+                    <h3>Quick Links</h3>
+
+                    <ul>
+                        <li>
+                            <a href="#home">Home</a>
+                        </li>
+
+                        <li>
+                            <a href="#about">About Us</a>
+                        </li>
+
+                        <li>
+                            <a href="#projects">Projects</a>
+                        </li>
+
+                        <li>
+                            <a href="#gallery">Gallery</a>
+                        </li>
+
+                        <li>
+                            <a href="#contact">Contact Us</a>
+                        </li>
+                    </ul>
+
+                </div>
+
+
+                <!-- PROJECTS -->
+                <div class="footer-column">
+
+                    <h3>Our Properties</h3>
+
+                    <ul>
+                        <li>
+                            <a href="#projects">
+                                Premium Plots
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#projects">
+                                Residential Plots
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#projects">
+                                Investment Properties
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#projects">
+                                Future-Ready Locations
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- CONTACT -->
+                <div class="footer-column footer-contact">
+
+                    <h3>Get In Touch</h3>
+
+                    <div class="footer-contact-item">
+
+                        <span class="footer-contact-icon">
+                            <i class="fas fa-location-dot"></i>
+                        </span>
+
+                        <div>
+                            <strong>Visit Us</strong>
+                            <p>
+                                Tamil Nadu, India
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="footer-contact-item">
+
+                        <span class="footer-contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </span>
+
+                        <div>
+                            <strong>Call Us</strong>
+
+                            <a href="tel:+919999999999">
+                                +91 99999 99999
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="footer-contact-item">
+
+                        <span class="footer-contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </span>
+
+                        <div>
+                            <strong>Email Us</strong>
+
+                            <a href="mailto:info@pcubeproperties.com">
+                                info@pcubeproperties.com
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER BOTTOM -->
+    <div class="footer-bottom">
+
+        <div class="container">
+
+            <div class="footer-bottom-inner">
+
+                <p>
+                    © 2026 PCube Properties.
+                    All Rights Reserved.
+                </p>
+
+                <div class="footer-legal">
+
+                    <a href="#">Privacy Policy</a>
+
+                    <span>|</span>
+
+                    <a href="#">Terms & Conditions</a>
+
+                </div>
+
+                <p class="footer-credit">
+                    Designed with <span>♥</span> for PCube
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
 <!-- =========================================================
      MAIN JS
 ========================================================= -->
@@ -2122,7 +2697,24 @@
 
 
 <script>
+/* =========================================================
+   NAVBAR POPUP TRIGGERS
+========================================================= */
 
+const popupTriggers =
+    document.querySelectorAll(".whatsapp-popup-trigger");
+
+popupTriggers.forEach(function (trigger) {
+
+    trigger.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        openWhatsappPopup();
+
+    });
+
+});
 </script>
 
 

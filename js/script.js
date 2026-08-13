@@ -365,7 +365,14 @@ document.addEventListener(
 
 
 
+/* =========================================================
+   PCUBE — GALLERY
+========================================================= */
+
 document.addEventListener("DOMContentLoaded", function () {
+
+    const gallerySection =
+        document.getElementById("gallery");
 
     const slider =
         document.getElementById("gallerySlider");
@@ -381,7 +388,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       LIGHTBOX
+       LIGHTBOX ELEMENTS
     ===================================================== */
 
     const lightbox =
@@ -406,23 +413,32 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("galleryLightboxTitle");
 
 
-    if (!slider) return;
+    /* =====================================================
+       SAFETY CHECK
+    ===================================================== */
+
+    if (
+        !gallerySection ||
+        !slider ||
+        !prevBtn ||
+        !nextBtn ||
+        !dotsContainer
+    ) {
+        return;
+    }
 
 
     const items =
-        slider.querySelectorAll(".gallery-item");
+        Array.from(
+            slider.querySelectorAll(
+                ".gallery-item"
+            )
+        );
 
 
-    if (!items.length) return;
-
-
-    let currentLightboxIndex = 0;
-
-    let autoplayTimer = null;
-
-    let isHovering = false;
-
-    let isLightboxOpen = false;
+    if (!items.length) {
+        return;
+    }
 
 
     /* =====================================================
@@ -430,6 +446,19 @@ document.addEventListener("DOMContentLoaded", function () {
     ===================================================== */
 
     const AUTOPLAY_DELAY = 3500;
+
+
+    let currentIndex = 0;
+
+    let autoplayTimer = null;
+
+    let isHovering = false;
+
+    let isTouching = false;
+
+    let isLightboxOpen = false;
+
+    let galleryVisible = false;
 
 
     /* =====================================================
@@ -443,11 +472,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         dot.type = "button";
 
-        dot.className = "gallery-dot";
+        dot.className =
+            "gallery-dot";
+
 
         dot.setAttribute(
             "aria-label",
-            "Go to gallery image " + (index + 1)
+            "Go to gallery image " +
+            (index + 1)
         );
 
 
@@ -469,9 +501,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     const dots =
-        dotsContainer.querySelectorAll(
-            ".gallery-dot"
+        Array.from(
+            dotsContainer.querySelectorAll(
+                ".gallery-dot"
+            )
         );
+
+
+    /* =====================================================
+       GET SLIDE POSITION
+    ===================================================== */
+
+    function getSlidePosition(index) {
+
+        if (!items[index]) {
+            return 0;
+        }
+
+
+        return (
+            items[index].offsetLeft -
+            slider.offsetLeft
+        );
+
+    }
 
 
     /* =====================================================
@@ -484,39 +537,56 @@ document.addEventListener("DOMContentLoaded", function () {
             index = items.length - 1;
         }
 
+
         if (index >= items.length) {
             index = 0;
         }
 
 
-        items[index].scrollIntoView({
-            behavior: "smooth",
-            block: "nearest",
-            inline: "start"
+        currentIndex = index;
+
+
+        /*
+         * IMPORTANT:
+         *
+         * We use scrollLeft instead of
+         * scrollIntoView().
+         *
+         * This prevents the browser from
+         * vertically jumping to the
+         * gallery section.
+         */
+
+        slider.scrollTo({
+
+            left:
+                getSlidePosition(index),
+
+            behavior:
+                "smooth"
+
         });
+
+
+        updateDots();
 
     }
 
 
     /* =====================================================
-       NEXT SLIDE - LOOP
+       NEXT
     ===================================================== */
 
     function nextSlide() {
-
-        const currentIndex =
-            getCurrentSlideIndex();
-
 
         let nextIndex =
             currentIndex + 1;
 
 
-        /*
-         * Infinite loop
-         */
-
-        if (nextIndex >= items.length) {
+        if (
+            nextIndex >=
+            items.length
+        ) {
 
             nextIndex = 0;
 
@@ -529,24 +599,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       PREVIOUS SLIDE - LOOP
+       PREVIOUS
     ===================================================== */
 
     function previousSlide() {
-
-        const currentIndex =
-            getCurrentSlideIndex();
-
 
         let previousIndex =
             currentIndex - 1;
 
 
-        /*
-         * Infinite loop
-         */
-
-        if (previousIndex < 0) {
+        if (
+            previousIndex < 0
+        ) {
 
             previousIndex =
                 items.length - 1;
@@ -560,10 +624,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       GET CURRENT SLIDE
+       UPDATE DOTS
     ===================================================== */
 
-    function getCurrentSlideIndex() {
+    function updateDots() {
+
+        dots.forEach(
+            function (dot, index) {
+
+                dot.classList.toggle(
+                    "active",
+                    index === currentIndex
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       DETECT CURRENT SLIDE
+    ===================================================== */
+
+    function detectCurrentSlide() {
 
         let closestIndex = 0;
 
@@ -571,35 +655,43 @@ document.addEventListener("DOMContentLoaded", function () {
             Infinity;
 
 
-        items.forEach(function (
-            item,
-            index
-        ) {
+        items.forEach(
+            function (item, index) {
 
-            const distance =
-                Math.abs(
+                const position =
                     item.offsetLeft -
-                    slider.scrollLeft
-                );
+                    slider.offsetLeft;
 
 
-            if (
-                distance <
-                closestDistance
-            ) {
+                const distance =
+                    Math.abs(
+                        slider.scrollLeft -
+                        position
+                    );
 
-                closestDistance =
-                    distance;
 
-                closestIndex =
-                    index;
+                if (
+                    distance <
+                    closestDistance
+                ) {
+
+                    closestDistance =
+                        distance;
+
+                    closestIndex =
+                        index;
+
+                }
 
             }
+        );
 
-        });
+
+        currentIndex =
+            closestIndex;
 
 
-        return closestIndex;
+        updateDots();
 
     }
 
@@ -613,32 +705,46 @@ document.addEventListener("DOMContentLoaded", function () {
         stopAutoplay();
 
 
+        /*
+         * Only autoplay when the
+         * gallery is actually visible.
+         */
+
+        if (!galleryVisible) {
+            return;
+        }
+
+
         autoplayTimer =
-            setInterval(function () {
+            setInterval(
+                function () {
 
-                /*
-                 * Don't autoplay while
-                 * lightbox is open.
-                 */
+                    if (
+                        isHovering ||
+                        isTouching ||
+                        isLightboxOpen ||
+                        !galleryVisible
+                    ) {
 
-                if (
-                    isHovering ||
-                    isLightboxOpen
-                ) {
-                    return;
-                }
+                        return;
+
+                    }
 
 
-                nextSlide();
+                    nextSlide();
 
-            }, AUTOPLAY_DELAY);
+                },
+                AUTOPLAY_DELAY
+            );
 
     }
 
 
     function stopAutoplay() {
 
-        if (autoplayTimer) {
+        if (
+            autoplayTimer !== null
+        ) {
 
             clearInterval(
                 autoplayTimer
@@ -661,7 +767,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       PAUSE ON HOVER
+       HOVER
     ===================================================== */
 
     const sliderWrapper =
@@ -699,12 +805,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       PAUSE ON TOUCH
+       TOUCH
     ===================================================== */
 
     slider.addEventListener(
         "touchstart",
         function () {
+
+            isTouching = true;
 
             stopAutoplay();
 
@@ -719,11 +827,146 @@ document.addEventListener("DOMContentLoaded", function () {
         "touchend",
         function () {
 
+            isTouching = false;
+
             restartAutoplay();
 
         },
         {
             passive: true
+        }
+    );
+
+
+    /* =====================================================
+       MOUSE DRAG SUPPORT
+    ===================================================== */
+
+    let isDragging = false;
+
+    let dragStartX = 0;
+
+    let dragStartScroll = 0;
+
+
+    slider.addEventListener(
+        "mousedown",
+        function (event) {
+
+            isDragging = true;
+
+            dragStartX =
+                event.pageX;
+
+            dragStartScroll =
+                slider.scrollLeft;
+
+            stopAutoplay();
+
+        }
+    );
+
+
+    window.addEventListener(
+        "mousemove",
+        function (event) {
+
+            if (!isDragging) {
+                return;
+            }
+
+
+            const distance =
+                event.pageX -
+                dragStartX;
+
+
+            slider.scrollLeft =
+                dragStartScroll -
+                distance;
+
+        }
+    );
+
+
+    window.addEventListener(
+        "mouseup",
+        function () {
+
+            if (!isDragging) {
+                return;
+            }
+
+
+            isDragging = false;
+
+
+            detectCurrentSlide();
+
+
+            restartAutoplay();
+
+        }
+    );
+
+
+    /* =====================================================
+       SCROLL
+    ===================================================== */
+
+    let scrollTimeout = null;
+
+
+    slider.addEventListener(
+        "scroll",
+        function () {
+
+            clearTimeout(
+                scrollTimeout
+            );
+
+
+            scrollTimeout =
+                setTimeout(
+                    function () {
+
+                        detectCurrentSlide();
+
+                    },
+                    80
+                );
+
+        },
+        {
+            passive: true
+        }
+    );
+
+
+    /* =====================================================
+       BUTTONS
+    ===================================================== */
+
+    prevBtn.addEventListener(
+        "click",
+        function () {
+
+            previousSlide();
+
+            restartAutoplay();
+
+        }
+    );
+
+
+    nextBtn.addEventListener(
+        "click",
+        function () {
+
+            nextSlide();
+
+            restartAutoplay();
+
         }
     );
 
@@ -737,8 +980,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const item =
             items[index];
 
+
         const image =
             item.querySelector("img");
+
 
         const title =
             item.querySelector(
@@ -748,17 +993,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
         return {
 
-            image: image
-                ? image.src
-                : "",
+            image:
+                image
+                    ? image.currentSrc ||
+                      image.src
+                    : "",
 
-            alt: image
-                ? image.alt
-                : "",
+            alt:
+                image
+                    ? image.alt
+                    : "",
 
-            title: title
-                ? title.textContent.trim()
-                : ""
+            title:
+                title
+                    ? title.textContent.trim()
+                    : ""
 
         };
 
@@ -771,7 +1020,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function openLightbox(index) {
 
-        currentLightboxIndex =
+        if (
+            index < 0 ||
+            index >= items.length
+        ) {
+            return;
+        }
+
+
+        currentIndex =
             index;
 
 
@@ -782,19 +1039,23 @@ document.addEventListener("DOMContentLoaded", function () {
         lightboxImage.src =
             data.image;
 
+
         lightboxImage.alt =
             data.alt;
+
 
         lightboxTitle.textContent =
             data.title;
 
 
         lightboxNumber.textContent =
-            String(index + 1).padStart(2, "0")
+            String(index + 1)
+                .padStart(2, "0")
             +
             " / "
             +
-            String(items.length).padStart(2, "0");
+            String(items.length)
+                .padStart(2, "0");
 
 
         lightbox.classList.add(
@@ -815,7 +1076,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
         isLightboxOpen = true;
 
+
         stopAutoplay();
+
+
+        /*
+         * Move keyboard focus to close
+         * button for accessibility.
+         */
+
+        lightboxClose.focus();
 
     }
 
@@ -859,21 +1129,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function showNextImage() {
 
-        currentLightboxIndex++;
+        let nextIndex =
+            currentIndex + 1;
 
 
         if (
-            currentLightboxIndex >=
+            nextIndex >=
             items.length
         ) {
 
-            currentLightboxIndex = 0;
+            nextIndex = 0;
 
         }
 
 
         openLightbox(
-            currentLightboxIndex
+            nextIndex
         );
 
     }
@@ -885,21 +1156,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function showPreviousImage() {
 
-        currentLightboxIndex--;
+        let previousIndex =
+            currentIndex - 1;
 
 
         if (
-            currentLightboxIndex < 0
+            previousIndex < 0
         ) {
 
-            currentLightboxIndex =
+            previousIndex =
                 items.length - 1;
 
         }
 
 
         openLightbox(
-            currentLightboxIndex
+            previousIndex
         );
 
     }
@@ -909,21 +1181,29 @@ document.addEventListener("DOMContentLoaded", function () {
        IMAGE CLICK
     ===================================================== */
 
-    items.forEach(function (
-        item,
-        index
-    ) {
+    items.forEach(
+        function (item, index) {
 
-        item.addEventListener(
-            "click",
-            function () {
+            item.addEventListener(
+                "click",
+                function () {
 
-                openLightbox(index);
+                    /*
+                     * Ignore click after dragging.
+                     */
 
-            }
-        );
+                    if (isDragging) {
+                        return;
+                    }
 
-    });
+
+                    openLightbox(index);
+
+                }
+            );
+
+        }
+    );
 
 
     /* =====================================================
@@ -949,7 +1229,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       BACKDROP CLOSE
+       CLOSE BACKDROP
     ===================================================== */
 
     lightbox.addEventListener(
@@ -977,25 +1257,31 @@ document.addEventListener("DOMContentLoaded", function () {
         "keydown",
         function (event) {
 
-            if (
-                !isLightboxOpen
-            ) {
+            if (!isLightboxOpen) {
                 return;
             }
 
 
             if (
-                event.key === "Escape"
+                event.key ===
+                "Escape"
             ) {
 
+                event.preventDefault();
+
                 closeLightbox();
+
+                return;
 
             }
 
 
             if (
-                event.key === "ArrowRight"
+                event.key ===
+                "ArrowRight"
             ) {
+
+                event.preventDefault();
 
                 showNextImage();
 
@@ -1003,8 +1289,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
             if (
-                event.key === "ArrowLeft"
+                event.key ===
+                "ArrowLeft"
             ) {
+
+                event.preventDefault();
 
                 showPreviousImage();
 
@@ -1015,71 +1304,84 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       UPDATE DOTS
+       GALLERY VISIBILITY
     ===================================================== */
 
-    function updateDots() {
+    /*
+     * This is important.
+     *
+     * Autoplay doesn't continuously run while
+     * the user is somewhere else on the page.
+     */
 
-        const currentIndex =
-            getCurrentSlideIndex();
+    if (
+        "IntersectionObserver" in window
+    ) {
+
+        const observer =
+            new IntersectionObserver(
+                function (entries) {
+
+                    entries.forEach(
+                        function (entry) {
+
+                            galleryVisible =
+                                entry.isIntersecting;
 
 
-        dots.forEach(function (
-            dot,
-            index
-        ) {
+                            if (
+                                galleryVisible
+                            ) {
 
-            dot.classList.toggle(
-                "active",
-                index === currentIndex
+                                startAutoplay();
+
+                            } else {
+
+                                stopAutoplay();
+
+                            }
+
+                        }
+                    );
+
+                },
+                {
+                    threshold: 0.2
+                }
             );
 
-        });
+
+        observer.observe(
+            gallerySection
+        );
+
+    } else {
+
+        galleryVisible = true;
+
+        startAutoplay();
 
     }
 
 
     /* =====================================================
-       PREVIOUS BUTTON
+       RESIZE
     ===================================================== */
 
-    prevBtn.addEventListener(
-        "click",
+    window.addEventListener(
+        "resize",
         function () {
 
-            previousSlide();
+            /*
+             * Keep current slide
+             * aligned after resizing.
+             */
 
-            restartAutoplay();
+            slider.scrollLeft =
+                getSlidePosition(
+                    currentIndex
+                );
 
-        }
-    );
-
-
-    /* =====================================================
-       NEXT BUTTON
-    ===================================================== */
-
-    nextBtn.addEventListener(
-        "click",
-        function () {
-
-            nextSlide();
-
-            restartAutoplay();
-
-        }
-    );
-
-
-    /* =====================================================
-       SLIDER SCROLL
-    ===================================================== */
-
-    slider.addEventListener(
-        "scroll",
-        updateDots,
-        {
-            passive: true
         }
     );
 
@@ -1088,8 +1390,9 @@ document.addEventListener("DOMContentLoaded", function () {
        INITIALIZE
     ===================================================== */
 
+    currentIndex = 0;
+
     updateDots();
 
-    startAutoplay();
-
 });
+
