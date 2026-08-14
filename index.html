@@ -199,261 +199,443 @@
 
 
 <!-- =========================================================
-     WHATSAPP ENQUIRY POPUP
+     PCUBE — ADVANCED WHATSAPP ENQUIRY POPUP
 ========================================================= -->
 
-<div class="whatsapp-popup" id="whatsappPopup" aria-hidden="true">
+<div
+    class="pcube-enquiry"
+    id="pcubeEnquiry"
+    aria-hidden="true"
+>
 
-    <div class="whatsapp-popup-overlay" id="whatsappPopupOverlay"></div>
+    <!-- BACKDROP -->
+    <div
+        class="pcube-enquiry-backdrop"
+        id="pcubeEnquiryBackdrop"
+    ></div>
 
-    <div class="whatsapp-popup-box">
 
+    <!-- POPUP -->
+    <div
+        class="pcube-enquiry-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pcubeEnquiryTitle"
+    >
+
+        <!-- CLOSE -->
         <button
             type="button"
-            class="whatsapp-popup-close"
-            id="whatsappPopupClose"
-            aria-label="Close enquiry popup"
+            class="pcube-enquiry-close"
+            id="pcubeEnquiryClose"
+            aria-label="Close enquiry form"
         >
-            &times;
+            <span></span>
+            <span></span>
         </button>
 
-        <div class="whatsapp-popup-icon">
-            <i class="fa-brands fa-whatsapp"></i>
+
+        <!-- =================================================
+             LEFT VISUAL
+        ================================================== -->
+
+        <div class="pcube-enquiry-visual">
+
+            <img
+                src="https://img.magnific.com/free-photo/location-symbol-land-sale_23-2149764136.jpg?semt=ais_test_b&w=740&q=80"
+                alt="PCube Premium Plotted Development"
+            >
+
+            <div class="pcube-enquiry-visual-overlay"></div>
+
+
+            <div class="pcube-enquiry-visual-content">
+
+                <span class="pcube-enquiry-location">
+                    PCUBE PROPERTIES
+                </span>
+
+                <h3>
+                    Your Future
+                    <br>
+                    <span>Starts Here.</span>
+                </h3>
+
+                <p>
+                    Discover premium plotted developments,
+                    promising locations and investment opportunities.
+                </p>
+
+
+                <div class="pcube-enquiry-benefits">
+
+                    <div class="pcube-enquiry-benefit">
+
+                        <span class="benefit-icon">
+                            ✓
+                        </span>
+
+                        <span>
+                            Premium Locations
+                        </span>
+
+                    </div>
+
+
+                    <div class="pcube-enquiry-benefit">
+
+                        <span class="benefit-icon">
+                            ✓
+                        </span>
+
+                        <span>
+                            Clear Documentation
+                        </span>
+
+                    </div>
+
+
+                    <div class="pcube-enquiry-benefit">
+
+                        <span class="benefit-icon">
+                            ✓
+                        </span>
+
+                        <span>
+                            Site Visit Assistance
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DECORATIVE NUMBER -->
+
+            <span class="pcube-enquiry-number">
+                01
+            </span>
+
         </div>
 
-        <span class="whatsapp-popup-eyebrow">
-            QUICK ENQUIRY
-        </span>
 
-        <h2>
-            Interested in<br>
-            <span>PCube Properties?</span>
-        </h2>
+        <!-- =================================================
+             RIGHT FORM
+        ================================================== -->
 
-        <p>
-            Get project details, pricing and site visit assistance
-            directly on WhatsApp.
-        </p>
+        <div class="pcube-enquiry-content">
 
-        <form id="whatsappEnquiryForm">
+            <!-- HEADER -->
 
-            <div class="whatsapp-form-group">
-                <input
-                    type="text"
-                    id="whatsappName"
-                    placeholder="Your Name"
-                    required
-                >
+            <div class="pcube-enquiry-header">
+
+                <div class="pcube-whatsapp-mark">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span class="pcube-enquiry-eyebrow">
+                        QUICK ENQUIRY
+                    </span>
+
+                    <h2 id="pcubeEnquiryTitle">
+                        Let's Find Your
+                        <span>Perfect Plot.</span>
+                    </h2>
+
+                </div>
+
             </div>
 
-            <div class="whatsapp-form-group">
-                <input
-                    type="tel"
-                    id="whatsappPhone"
-                    placeholder="Mobile Number"
-                    maxlength="10"
-                    required
-                >
-            </div>
 
-            <button
-                type="submit"
-                class="whatsapp-submit-btn"
+            <p class="pcube-enquiry-description">
+                Share your details and our property consultant
+                will connect with you shortly.
+            </p>
+
+
+            <!-- FORM -->
+
+            <form
+                id="pcubeAdvancedForm"
+                class="pcube-advanced-form"
+                novalidate
             >
-                <i class="fa-brands fa-whatsapp"></i>
-                Enquire on WhatsApp
-            </button>
 
-        </form>
+                <!-- NAME -->
 
-        <span class="whatsapp-popup-note">
-            We respect your privacy. No spam.
-        </span>
+                <div class="pcube-field">
+
+                    <label for="pcubeLeadName">
+                        Full Name
+                    </label>
+
+                    <div class="pcube-input">
+
+                        <span class="pcube-input-icon">
+                            <i class="fa-regular fa-user"></i>
+                        </span>
+
+                        <input
+                            type="text"
+                            id="pcubeLeadName"
+                            name="name"
+                            placeholder="Enter your name"
+                            autocomplete="name"
+                        >
+
+                    </div>
+
+                    <small
+                        class="pcube-field-error"
+                        id="pcubeNameError"
+                    ></small>
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="pcube-field">
+
+                    <label for="pcubeLeadPhone">
+                        Mobile Number
+                    </label>
+
+                    <div class="pcube-input">
+
+                        <span class="pcube-phone-code">
+                            +91
+                        </span>
+
+                        <input
+                            type="tel"
+                            id="pcubeLeadPhone"
+                            name="phone"
+                            placeholder="10-digit mobile number"
+                            maxlength="10"
+                            inputmode="numeric"
+                            autocomplete="tel"
+                        >
+
+                    </div>
+
+                    <small
+                        class="pcube-field-error"
+                        id="pcubePhoneError"
+                    ></small>
+
+                </div>
+
+
+                <!-- PROJECT -->
+
+                <div class="pcube-field">
+
+                    <label for="pcubeProject">
+                        Interested In
+                    </label>
+
+                    <div class="pcube-input pcube-select-wrap">
+
+                        <span class="pcube-input-icon">
+                            <i class="fa-regular fa-building"></i>
+                        </span>
+
+                        <select
+                            id="pcubeProject"
+                            name="project"
+                        >
+
+                            <option value="">
+                                Select project
+                            </option>
+
+                            <option value="Premium Plots">
+                                Premium Plots
+                            </option>
+
+                            <option value="Residential Plots">
+                                Residential Plots
+                            </option>
+
+                            <option value="Investment Property">
+                                Investment Property
+                            </option>
+
+                            <option value="House / Villa">
+                                House / Villa
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUDGET -->
+
+                <div class="pcube-field">
+
+                    <label>
+                        Preferred Budget
+                    </label>
+
+                    <div class="pcube-budget-options">
+
+                        <label class="pcube-budget">
+
+                            <input
+                                type="radio"
+                                name="budget"
+                                value="Below ₹25 Lakhs"
+                            >
+
+                            <span>
+                                Below ₹25L
+                            </span>
+
+                        </label>
+
+
+                        <label class="pcube-budget">
+
+                            <input
+                                type="radio"
+                                name="budget"
+                                value="₹25 - ₹50 Lakhs"
+                            >
+
+                            <span>
+                                ₹25–50L
+                            </span>
+
+                        </label>
+
+
+                        <label class="pcube-budget">
+
+                            <input
+                                type="radio"
+                                name="budget"
+                                value="₹50 Lakhs+"
+                            >
+
+                            <span>
+                                ₹50L+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SITE VISIT -->
+
+                <div class="pcube-field">
+
+                    <label for="pcubeVisit">
+                        Site Visit
+                    </label>
+
+                    <div class="pcube-input pcube-select-wrap">
+
+                        <span class="pcube-input-icon">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+
+                        <select
+                            id="pcubeVisit"
+                            name="visit"
+                        >
+
+                            <option value="">
+                                Preferred time
+                            </option>
+
+                            <option value="Morning">
+                                Morning
+                            </option>
+
+                            <option value="Afternoon">
+                                Afternoon
+                            </option>
+
+                            <option value="Evening">
+                                Evening
+                            </option>
+
+                            <option value="Not decided">
+                                Not decided yet
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+
+                <div class="pcube-field">
+
+                    <label for="pcubeMessage">
+                        Message
+                        <span>Optional</span>
+                    </label>
+
+                    <textarea
+                        id="pcubeMessage"
+                        name="message"
+                        rows="2"
+                        placeholder="Tell us what you're looking for..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="pcube-whatsapp-submit"
+                    id="pcubeWhatsappSubmit"
+                >
+
+                    <span class="pcube-submit-icon">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </span>
+
+                    <span class="pcube-submit-text">
+                        Continue on WhatsApp
+                    </span>
+
+                 
+
+                </button>
+
+
+                <!-- NOTE -->
+
+                
+
+            </form>
+
+        </div>
 
     </div>
 
 </div>
-<script>
-    /* =========================================================
-   WHATSAPP ENQUIRY POPUP
-========================================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const popup =
-        document.getElementById("whatsappPopup");
-
-    const closeBtn =
-        document.getElementById("whatsappPopupClose");
-
-    const overlay =
-        document.getElementById("whatsappPopupOverlay");
-
-    const form =
-        document.getElementById("whatsappEnquiryForm");
-
-
-    if (!popup) return;
-
-
-    /* =====================================================
-       SETTINGS
-    ===================================================== */
-
-    const POPUP_DELAY = 5 * 60 * 1000;
-    // 5 minutes = 300000 milliseconds
-
-
-    /* =====================================================
-       OPEN POPUP
-    ===================================================== */
-
-    function openWhatsappPopup() {
-
-        popup.classList.add("active");
-
-        popup.setAttribute(
-            "aria-hidden",
-            "false"
-        );
-
-    }
-
-
-    /* =====================================================
-       CLOSE POPUP
-    ===================================================== */
-
-    function closeWhatsappPopup() {
-
-        popup.classList.remove("active");
-
-        popup.setAttribute(
-            "aria-hidden",
-            "true"
-        );
-
-    }
-
-
-    /* =====================================================
-       AUTO OPEN AFTER 5 MINUTES
-    ===================================================== */
-
-    setTimeout(function () {
-
-        openWhatsappPopup();
-
-    }, POPUP_DELAY);
-
-
-    /* =====================================================
-       CLOSE BUTTON
-    ===================================================== */
-
-    closeBtn.addEventListener(
-        "click",
-        closeWhatsappPopup
-    );
-
-
-    /* =====================================================
-       CLICK OUTSIDE
-    ===================================================== */
-
-    overlay.addEventListener(
-        "click",
-        closeWhatsappPopup
-    );
-
-
-    /* =====================================================
-       ESCAPE KEY
-    ===================================================== */
-
-    document.addEventListener(
-        "keydown",
-        function (event) {
-
-            if (
-                event.key === "Escape" &&
-                popup.classList.contains("active")
-            ) {
-
-                closeWhatsappPopup();
-
-            }
-
-        }
-    );
-
-
-    /* =====================================================
-       WHATSAPP FORM
-    ===================================================== */
-
-    form.addEventListener(
-        "submit",
-        function (event) {
-
-            event.preventDefault();
-
-
-            const name =
-                document
-                    .getElementById("whatsappName")
-                    .value
-                    .trim();
-
-
-            const phone =
-                document
-                    .getElementById("whatsappPhone")
-                    .value
-                    .trim();
-
-
-            if (!name || !phone) {
-                return;
-            }
-
-
-            /* =============================================
-               YOUR WHATSAPP NUMBER
-               Replace this number
-            ============================================= */
-
-            const whatsappNumber =
-                "919999999999";
-
-
-            const message =
-                "Hello PCube Properties,%0A%0A" +
-                "I am interested in your property projects.%0A%0A" +
-                "Name: " + encodeURIComponent(name) + "%0A" +
-                "Mobile: " + encodeURIComponent(phone);
-
-
-            const whatsappURL =
-                "https://wa.me/" +
-                whatsappNumber +
-                "?text=" +
-                message;
-
-
-            window.open(
-                whatsappURL,
-                "_blank"
-            );
-
-
-            closeWhatsappPopup();
-
-        }
-    );
-
-});
-</script>
 <!-- =========================================
      PCUBE PREMIUM HERO SECTION
 ========================================= -->
@@ -541,6 +723,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
                 <button
+                href="#pcubeEnquiry"
                     type="button"
                     class="btn-secondary js-open-visit-modal"
                 >
@@ -691,17 +874,26 @@ document.addEventListener("DOMContentLoaded", function () {
     <div class="form-group">
         <label for="hero-project">Preferred Project</label>
 
-        <select
-            id="hero-project"
-            name="project"
-            class="form-input form-select"
-            required
-        >
-            <option value="">Select a project</option>
-            <option value="PCube Project 1">PCube Project 1</option>
-            <option value="PCube Project 2">PCube Project 2</option>
-            <option value="All Projects">All Projects</option>
-        </select>
+       <select
+    id="hero-project"
+    name="project"
+    class="form-input form-select"
+    required
+>
+    <option value="">Select a project</option>
+
+    <option value="Barath Avenue">
+        Barath Avenue
+    </option>
+
+    <option value="Castle Grande">
+        Castle Grande
+    </option>
+
+    <option value="All Projects">
+        All Projects
+    </option>
+</select>
     </div>
 
     <div class="form-group">
@@ -839,64 +1031,66 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
 
 
-        <!-- RIGHT CONTENT -->
-        <div class="about-content">
+     <!-- RIGHT CONTENT -->
+<div class="about-content">
 
-            <div class="about-label">
-                <span></span>
-                ABOUT PCUBE
-            </div>
+    <div class="about-label">
+        <span></span>
+        ABOUT PCUBE
+    </div>
 
-            <h2>
-                Land Today.
-                <strong>Legacy Tomorrow.</strong>
-            </h2>
+    <h2>
+        Building Dreams.
+        <strong>Creating Futures.</strong>
+    </h2>
 
-            <p class="about-intro">
-                At PCube Properties, we believe land is more than an
-                investment. It is the foundation for your family's future,
-                your dreams and your next chapter.
-            </p>
+    <p class="about-intro">
+        At PCube Properties, we believe a home is more than just a
+        property. It is where families grow, memories are created,
+        and futures take shape.
+    </p>
 
-            <p class="about-description">
-                We create thoughtfully planned plotted developments in
-                promising locations, combining strategic connectivity,
-                transparent documentation and future-ready infrastructure
-                to give every investment a stronger foundation.
-            </p>
-
-
-            <!-- STATS -->
-            <div class="about-stats">
-
-                <div class="about-stat">
-                    <strong class="counter" data-target="10">0</strong>
-                    <span>+</span>
-                    <small>PROJECTS</small>
-                </div>
-
-                <div class="about-stat">
-                    <strong class="counter" data-target="500">0</strong>
-                    <span>+</span>
-                    <small>HAPPY FAMILIES</small>
-                </div>
-
-                <div class="about-stat">
-                    <strong class="counter" data-target="100">0</strong>
-                    <span>%</span>
-                    <small>TRUST &amp; TRANSPARENCY</small>
-                </div>
-
-            </div>
+    <p class="about-description">
+        We develop thoughtfully planned residential properties in
+        promising locations, combining quality construction,
+        strategic connectivity, essential amenities, and transparent
+        processes. From well-designed homes to secure residential
+        communities, every PCube project is created with the needs
+        of modern families in mind.
+    </p>
 
 
-            <!-- CTA -->
-            <a href="#contact" class="about-btn">
-                <span>Discover PCube</span>
-                <i>↗</i>
-            </a>
+    <!-- STATS -->
+    <div class="about-stats">
 
+        <div class="about-stat">
+            <strong class="counter" data-target="2">0</strong>
+            <span>+</span>
+            <small>PROJECTS</small>
         </div>
+
+        <div class="about-stat">
+            <strong class="counter" data-target="500">0</strong>
+            <span>+</span>
+            <small>HAPPY FAMILIES</small>
+        </div>
+
+        <div class="about-stat">
+            <strong class="counter" data-target="100">0</strong>
+            <span>%</span>
+            <small>TRUST &amp; TRANSPARENCY</small>
+        </div>
+
+    </div>
+
+
+    <!-- CTA -->
+    <a href="#contact" class="about-btn">
+        <span>Discover PCube</span>
+        <i>↗</i>
+    </a>
+
+</div>
 
     </div>
 
@@ -934,255 +1128,257 @@ document.addEventListener("DOMContentLoaded", function () {
         <div class="projects-grid">
 
 
-            <!-- =================================================
-                 PROJECT 1
-            ================================================== -->
+          <!-- ================================================= 
+     PROJECT 1 — BARATH AVENUE
+================================================= -->
 
-            <div class="project-card">
+<div class="project-card">
 
-                <div class="project-image-wrapper">
+    <div class="project-image-wrapper">
 
-                    <img
-                        src="images/project-1.jpg"
-                        alt="PCube Prime Horizon Plotted Community"
-                        class="project-image"
-                        loading="lazy"
-                    >
+        <img
+            src="images/bhart avenve.jpeg"
+            alt="Barath Avenue 3BHK House"
+            class="project-image"
+            loading="lazy"
+        >
 
-                    <div class="project-overlay"></div>
+        <div class="project-overlay"></div>
 
-                    <span class="project-badge">
-                        NOW SELLING
-                    </span>
+        <span class="project-badge">
+            NOW SELLING
+        </span>
 
-                </div>
-
-
-                <div class="project-content">
-
-                    <div class="project-header">
-
-                        <h3 class="project-name">
-                            PCube Prime Horizon
-                        </h3>
-
-                        <p class="project-location">
-
-                            <svg
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                            >
-                                <path
-                                    d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
-                                />
-
-                                <circle
-                                    cx="12"
-                                    cy="10"
-                                    r="3"
-                                />
-
-                            </svg>
-
-                            North Growth Corridor
-
-                        </p>
-
-                    </div>
+    </div>
 
 
-                    <div class="project-details-row">
+    <div class="project-content">
 
-                        <div class="detail-item">
+        <div class="project-header">
 
-                            <span class="detail-label">
-                                Plot Size
-                            </span>
+            <h3 class="project-name">
+                Barath Avenue
+            </h3>
 
-                            <span class="detail-value">
-                                1,200 – 3,000 sq.ft
-                            </span>
+            <p class="project-location">
 
-                        </div>
+                <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path
+                        d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                    />
 
+                    <circle
+                        cx="12"
+                        cy="10"
+                        r="3"
+                    />
 
-                        <div class="detail-item">
+                </svg>
 
-                            <span class="detail-label">
-                                Status
-                            </span>
+              Near IT Park, Keeranatham
 
-                            <span class="detail-value">
-                                Infrastructure Ready
-                            </span>
+            </p>
 
-                        </div>
-
-                    </div>
-
-
-                    <div class="project-footer">
-
-                        <div class="project-price">
-
-                            <span class="price-label">
-                                Starting Price
-                            </span>
-
-                            <span class="price-value">
-                                ₹45 Lakhs*
-                            </span>
-
-                        </div>
+        </div>
 
 
-                        <button
-                            type="button"
-                            class="btn-card-action js-open-project-modal"
-                            data-project="1"
-                        >
-                            View Project
-                        </button>
+        <div class="project-details-row">
 
-                    </div>
+            <div class="detail-item">
 
-                </div>
+                <span class="detail-label">
+                    Land Area
+                </span>
+
+                <span class="detail-value">
+                    988 sq.ft
+                </span>
 
             </div>
 
+
+            <div class="detail-item">
+
+                <span class="detail-label">
+                    Built-up Area
+                </span>
+
+                <span class="detail-value">
+                    1,396 sq.ft
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="project-footer">
+
+            <div class="project-price">
+
+                <span class="price-label">
+                    Starting Price
+                </span>
+
+                <span class="price-value">
+                    ₹75 Lakhs*
+                </span>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="btn-card-action js-open-project-modal"
+                data-project="1"
+            >
+                View Project
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
 
             <!-- =================================================
                  PROJECT 2
             ================================================== -->
 
-            <div class="project-card">
+           <!-- ================================================= 
+     PROJECT 2 — CASTLE GRANDE
+================================================= -->
 
-                <div class="project-image-wrapper">
+<div class="project-card">
 
-                    <img
-                        src="images/project-2.jpg"
-                        alt="PCube Royal Pines Plotted Community"
-                        class="project-image"
-                        loading="lazy"
-                    >
+    <div class="project-image-wrapper">
 
-                    <div class="project-overlay"></div>
+        <img
+            src="images/castle.png"
+            alt="Castle Grande 2 BHK and 3 BHK Houses"
+            class="project-image"
+            loading="lazy"
+        >
 
-                    <span class="project-badge badge-secondary">
-                        NEW LAUNCH
-                    </span>
+        <div class="project-overlay"></div>
 
-                </div>
+        <span class="project-badge badge-secondary">
+            NEW LAUNCH
+        </span>
 
-
-                <div class="project-content">
-
-                    <div class="project-header">
-
-                        <h3 class="project-name">
-                            PCube Royal Pines
-                        </h3>
-
-                        <p class="project-location">
-
-                            <svg
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                            >
-
-                                <path
-                                    d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
-                                />
-
-                                <circle
-                                    cx="12"
-                                    cy="10"
-                                    r="3"
-                                />
-
-                            </svg>
-
-                            Airport Expressway Zone
-
-                        </p>
-
-                    </div>
+    </div>
 
 
-                    <div class="project-details-row">
+    <div class="project-content">
 
-                        <div class="detail-item">
+        <div class="project-header">
 
-                            <span class="detail-label">
-                                Plot Size
-                            </span>
+            <h3 class="project-name">
+                Castle Grande
+            </h3>
 
-                            <span class="detail-value">
-                                1,500 – 4,000 sq.ft
-                            </span>
+            <p class="project-location">
 
-                        </div>
+                <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path
+                        d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                    />
 
+                    <circle
+                        cx="12"
+                        cy="10"
+                        r="3"
+                    />
 
-                        <div class="detail-item">
+                </svg>
 
-                            <span class="detail-label">
-                                Status
-                            </span>
+                Vellakinar, Vattamalaipalayam, Coimbatore
 
-                            <span class="detail-value">
-                                Pre-Launch Offers
-                            </span>
+            </p>
 
-                        </div>
-
-                    </div>
-
-
-                    <div class="project-footer">
-
-                        <div class="project-price">
-
-                            <span class="price-label">
-                                Starting Price
-                            </span>
-
-                            <span class="price-value">
-                                ₹65 Lakhs*
-                            </span>
-
-                        </div>
+        </div>
 
 
-                        <button
-                            type="button"
-                            class="btn-card-action js-open-project-modal"
-                            data-project="2"
-                        >
-                            View Project
-                        </button>
+        <div class="project-details-row">
 
-                    </div>
+            <div class="detail-item">
 
-                </div>
+                <span class="detail-label">
+                    Configuration
+                </span>
+
+                <span class="detail-value">
+                    2 & 3 BHK
+                </span>
 
             </div>
+
+
+            <div class="detail-item">
+
+                <span class="detail-label">
+                    Status
+                </span>
+
+                <span class="detail-value">
+                    New Launch
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="project-footer">
+
+            <div class="project-price">
+
+                <span class="price-label">
+                    Starting From
+                </span>
+
+                <span class="price-value">
+                    ₹79 Lakhs*
+                </span>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="btn-card-action js-open-project-modal"
+                data-project="2"
+            >
+                View Project
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
 
 
             <!-- =================================================
                  PROJECT 3
             ================================================== -->
-
+<!-- 
             <div class="project-card">
 
                 <div class="project-image-wrapper">
@@ -1298,7 +1494,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 </div>
 
-            </div>
+            </div> -->
 
         </div>
 
@@ -1564,7 +1760,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <article class="gallery-item">
 
                     <img
-                        src="images/imag1.webp"
+                        src="images/imag2.webp"
                         alt="PCube quality infrastructure"
                         loading="lazy"
                         draggable="false"
@@ -1589,7 +1785,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <article class="gallery-item">
 
                     <img
-                        src="images/imag2.webp"
+                        src="images/imag1.webp"
                         alt="PCube natural surroundings"
                         loading="lazy"
                         draggable="false"
@@ -1639,7 +1835,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <article class="gallery-item">
 
                     <img
-                        src="images/imag4.webp"
+                        src="images/gallery-roads.png"
                         alt="PCube future ready location"
                         loading="lazy"
                         draggable="false"
@@ -1664,7 +1860,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <article class="gallery-item">
 
                     <img
-                        src="images/imag5.webp"
+                        src="images/gallery-entrance.png"
                         alt="PCube promising property location"
                         loading="lazy"
                         draggable="false"
@@ -2462,7 +2658,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     Book a guided site visit and experience the location, infrastructure and surroundings yourself with our complimentary cab assistance.
                 </p>
                 <div class="cta-buttons-wrapper">
-                    <button class="btn-primary js-open-visit-modal">
+                    <button href="#pcubeEnquiry" class="btn-primary js-open-visit-modal">
                         <span>Book a Site Visit</span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </button>
@@ -2695,27 +2891,604 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script src="js/main.js"></script>
 
-
 <script>
-/* =========================================================
-   NAVBAR POPUP TRIGGERS
-========================================================= */
+document.addEventListener("DOMContentLoaded", function () {
 
-const popupTriggers =
-    document.querySelectorAll(".whatsapp-popup-trigger");
+    /* =====================================================
+       PCUBE WHATSAPP POPUP
+    ===================================================== */
 
-popupTriggers.forEach(function (trigger) {
+    const popup =
+        document.getElementById("pcubeEnquiry");
 
-    trigger.addEventListener("click", function (event) {
+    const backdrop =
+        document.getElementById("pcubeEnquiryBackdrop");
 
-        event.preventDefault();
+    const closeButton =
+        document.getElementById("pcubeEnquiryClose");
 
-        openWhatsappPopup();
+    const form =
+        document.getElementById("pcubeAdvancedForm");
+
+    const nameInput =
+        document.getElementById("pcubeLeadName");
+
+    const phoneInput =
+        document.getElementById("pcubeLeadPhone");
+
+    const nameError =
+        document.getElementById("pcubeNameError");
+
+    const phoneError =
+        document.getElementById("pcubePhoneError");
+
+
+    /* =====================================================
+       CHECK POPUP
+    ===================================================== */
+
+    if (!popup) {
+
+        console.error(
+            "PCube enquiry popup not found. Check that #pcubeEnquiry exists."
+        );
+
+        return;
+
+    }
+
+
+    console.log("PCube WhatsApp popup loaded successfully");
+
+
+    /* =====================================================
+       SETTINGS
+    ===================================================== */
+
+    const WHATSAPP_NUMBER =
+        "919999999999";
+
+    const AUTO_OPEN_DELAY =
+        5 * 60 * 1000;
+
+
+    /* =====================================================
+       OPEN POPUP
+    ===================================================== */
+
+    function openPopup() {
+
+        popup.classList.add("active");
+
+        popup.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+        document.body.classList.add(
+            "pcube-popup-open"
+        );
+
+        console.log("PCube popup opened");
+
+    }
+
+
+    /* =====================================================
+       CLOSE POPUP
+    ===================================================== */
+
+    function closePopup() {
+
+        popup.classList.remove("active");
+
+        popup.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        document.body.classList.remove(
+            "pcube-popup-open"
+        );
+
+    }
+
+
+    /* =====================================================
+       NAVBAR TRIGGERS
+    ===================================================== */
+
+    const popupTriggers =
+        document.querySelectorAll(
+            ".whatsapp-popup-trigger"
+        );
+
+
+    popupTriggers.forEach(function (trigger) {
+
+        trigger.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+                openPopup();
+
+            }
+        );
 
     });
 
+
+    /* =====================================================
+       CLOSE BUTTON
+    ===================================================== */
+
+    if (closeButton) {
+
+        closeButton.addEventListener(
+            "click",
+            function () {
+
+                closePopup();
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       BACKDROP
+    ===================================================== */
+
+    if (backdrop) {
+
+        backdrop.addEventListener(
+            "click",
+            function () {
+
+                closePopup();
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       ESCAPE KEY
+    ===================================================== */
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape" &&
+                popup.classList.contains("active")
+            ) {
+
+                closePopup();
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       PHONE INPUT
+    ===================================================== */
+
+    if (phoneInput) {
+
+        phoneInput.addEventListener(
+            "input",
+            function () {
+
+                this.value =
+                    this.value
+                        .replace(/\D/g, "")
+                        .slice(0, 10);
+
+                if (phoneError) {
+                    phoneError.textContent = "";
+                }
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       NAME INPUT
+    ===================================================== */
+
+    if (nameInput) {
+
+        nameInput.addEventListener(
+            "input",
+            function () {
+
+                if (nameError) {
+                    nameError.textContent = "";
+                }
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       VALIDATION
+    ===================================================== */
+
+    function validateForm() {
+
+        let valid = true;
+
+
+        const name =
+            nameInput.value.trim();
+
+        const phone =
+            phoneInput.value.trim();
+
+
+        nameError.textContent = "";
+        phoneError.textContent = "";
+
+
+        /* NAME */
+
+        if (!name) {
+
+            nameError.textContent =
+                "Please enter your name.";
+
+            valid = false;
+
+        }
+        else if (name.length < 2) {
+
+            nameError.textContent =
+                "Please enter a valid name.";
+
+            valid = false;
+
+        }
+
+
+        /* PHONE */
+
+        if (!phone) {
+
+            phoneError.textContent =
+                "Please enter your mobile number.";
+
+            valid = false;
+
+        }
+        else if (
+            !/^[6-9][0-9]{9}$/.test(phone)
+        ) {
+
+            phoneError.textContent =
+                "Enter a valid 10-digit mobile number.";
+
+            valid = false;
+
+        }
+
+
+        return valid;
+
+    }
+
+
+    /* =====================================================
+       FORM SUBMIT
+    ===================================================== */
+
+    if (form) {
+
+        form.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                if (!validateForm()) {
+                    return;
+                }
+
+
+                /* =========================================
+                   GET FORM DATA
+                ========================================= */
+
+                const name =
+                    nameInput.value.trim();
+
+
+                const phone =
+                    phoneInput.value.trim();
+
+
+                const projectElement =
+                    document.getElementById(
+                        "pcubeProject"
+                    );
+
+
+                const visitElement =
+                    document.getElementById(
+                        "pcubeVisit"
+                    );
+
+
+                const messageElement =
+                    document.getElementById(
+                        "pcubeMessage"
+                    );
+
+
+                const selectedBudget =
+                    document.querySelector(
+                        'input[name="budget"]:checked'
+                    );
+
+
+                const project =
+                    projectElement
+                        ? projectElement.value
+                        : "Not specified";
+
+
+                const visit =
+                    visitElement
+                        ? visitElement.value
+                        : "Not specified";
+
+
+                const message =
+                    messageElement &&
+                    messageElement.value.trim()
+                        ? messageElement.value.trim()
+                        : "No additional message";
+
+
+                const budget =
+                    selectedBudget
+                        ? selectedBudget.value
+                        : "Not specified";
+
+
+                /* =========================================
+                   WHATSAPP MESSAGE
+                ========================================= */
+
+                const whatsappMessage =
+`Hello PCube Properties,
+
+I am interested in your property projects.
+
+Name: ${name}
+Mobile: ${phone}
+Interested In: ${project}
+Budget: ${budget}
+Site Visit: ${visit}
+
+Message:
+${message}
+
+Please share the project details and pricing.`;
+
+
+                /* =========================================
+                   WHATSAPP URL
+                ========================================= */
+
+                const whatsappURL =
+                    "https://wa.me/" +
+                    WHATSAPP_NUMBER +
+                    "?text=" +
+                    encodeURIComponent(
+                        whatsappMessage
+                    );
+
+
+                /* =========================================
+                   OPEN WHATSAPP
+                ========================================= */
+
+                window.open(
+                    whatsappURL,
+                    "_blank"
+                );
+
+
+                /* =========================================
+                   CLOSE
+                ========================================= */
+
+                closePopup();
+
+
+                /* =========================================
+                   RESET
+                ========================================= */
+
+                form.reset();
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       AUTO OPEN — 5 MINUTES
+    ===================================================== */
+
+    setTimeout(
+        function () {
+
+            /*
+             * Don't open if the popup is already open.
+             */
+
+            if (
+                !popup.classList.contains("active")
+            ) {
+
+                openPopup();
+
+            }
+
+        },
+        AUTO_OPEN_DELAY
+    );
+
+});
+document.addEventListener("DOMContentLoaded", function () {
+
+    const enquiryModal =
+        document.getElementById("pcubeEnquiry");
+
+    const openButtons =
+        document.querySelectorAll(".js-open-visit-modal");
+
+    const closeButton =
+        document.querySelector(".pcube-enquiry-close");
+
+    const backdrop =
+        document.querySelector(".pcube-enquiry-backdrop");
+
+
+    /* =========================================
+       OPEN MODAL
+    ========================================= */
+
+    function openEnquiryModal() {
+
+        if (!enquiryModal) {
+            console.warn("PCube enquiry modal not found");
+            return;
+        }
+
+        enquiryModal.classList.add("active");
+
+        enquiryModal.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+        document.body.classList.add(
+            "pcube-enquiry-open"
+        );
+
+    }
+
+
+    /* =========================================
+       CLOSE MODAL
+    ========================================= */
+
+    function closeEnquiryModal() {
+
+        if (!enquiryModal) return;
+
+        enquiryModal.classList.remove("active");
+
+        enquiryModal.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        document.body.classList.remove(
+            "pcube-enquiry-open"
+        );
+
+    }
+
+
+    /* =========================================
+       ALL OPEN BUTTONS
+    ========================================= */
+
+    openButtons.forEach(function (button) {
+
+        button.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+                openEnquiryModal();
+
+            }
+        );
+
+    });
+
+
+    /* =========================================
+       CLOSE BUTTON
+    ========================================= */
+
+    if (closeButton) {
+
+        closeButton.addEventListener(
+            "click",
+            closeEnquiryModal
+        );
+
+    }
+
+
+    /* =========================================
+       BACKDROP CLICK
+    ========================================= */
+
+    if (backdrop) {
+
+        backdrop.addEventListener(
+            "click",
+            closeEnquiryModal
+        );
+
+    }
+
+
+    /* =========================================
+       ESCAPE KEY
+    ========================================= */
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape" &&
+                enquiryModal &&
+                enquiryModal.classList.contains("active")
+            ) {
+
+                closeEnquiryModal();
+
+            }
+
+        }
+    );
+
 });
 </script>
+
 
 
 

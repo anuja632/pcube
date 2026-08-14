@@ -379,79 +379,124 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const projectData = {
 
-        "1": {
+     "1": {
 
-            name: "PCube Prime Horizon",
+    name: "Barath Avenue",
 
-            location:
-                "North Growth Corridor",
+    location:
+        "Near IT Park, Keeranatham",
 
-            price:
-                "₹45 Lakhs*",
+    price:
+        "₹75 Lakhs*",
 
-            size:
-                "1,200 – 3,000 sq.ft",
+    size:
+        "988 sq.ft Land | 1,396 sq.ft Building",
 
-            status:
-                "Infrastructure Ready",
+    status:
+        "3 BHK House",
 
-            img:
-                "images/project-1.jpg",
+    img:
+        "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWkBGfXUkguv4U5Q70kMjdhlOpgdSCJtMYOO8wWPbWoGw1GrSaelaRiMHTL6iub2LuC_olrXuDZ98VqEjOREofuTFhZbKaSQBiEg2nPEkpHD8ZzAp7Q_QUdp-2rIYlK4gFxdH9EH1nhV0bo=s1360-w1360-h1020-rw",
+video:
+        "images/barth.mp4",
+    desc:
+        "Barath Avenue offers a well-planned 3 BHK house near IT Park, Keeranatham, with 1,396 sq.ft of building area on 988 sq.ft of land. The home is designed with spacious living areas, comfortable bedrooms, attached bathrooms, dressing space, a generous portico, borewell connection, and an outer staircase.",
 
-            desc:
-                "PCube Prime Horizon is our flagship gated plotted community located in the rapidly expanding North Growth Corridor. Featuring wide 40ft asphalt roads, underground cabling, landscaping, and thoughtfully planned infrastructure.",
+    highlights: [
 
-            highlights: [
+        "3 BHK House",
 
-                "100% Clear Title",
+        "1,396 sq.ft Building Area",
 
-                "40ft & 30ft Wide Internal Roads",
+        "988 sq.ft Land Area",
 
-                "Underground Electricity & Water",
+        "Hall – 16' × 10'",
 
-                "Immediate Registration"
+        "Kitchen & Dining – 16' × 10'",
 
-            ]
+        "Master Bedroom – 16' × 10' with Attached Bath & Dressing",
 
-        },
+        "Bedroom 2 – 10' × 10' with Attached Bathroom",
 
+        "Bedroom 3 – 10' × 10'",
 
-        "2": {
+        "Portico – 16'3\" × 12'",
 
-            name:
-                "PCube Royal Pines",
+        "Outer Bathroom",
 
-            location:
-                "Airport Expressway Zone",
+        "Borewell Connection",
 
-            price:
-                "₹65 Lakhs*",
+        "Outer Staircase"
 
-            size:
-                "1,500 – 4,000 sq.ft",
+    ]
 
-            status:
-                "Pre-Launch Offers",
+},
 
-            img:
-                "images/project-2.jpg",
+"2": {
 
-            desc:
-                "PCube Royal Pines offers ultra-premium residential land plots located close to the International Airport. Designed for high capital appreciation with a grand entrance and landscaped community spaces.",
+    name:
+        "Castle Grande",
 
-            highlights: [
+    location:
+        "Vellakinar, Vattamalaipalayam, Coimbatore",
 
-                "15 Mins to Airport",
+    price:
+        "2 BHK ₹79 Lakhs* | 3 BHK ₹98 Lakhs*",
 
-                "Luxury Clubhouse Access",
+    size:
+        "2 & 3 BHK Houses",
 
-                "Solar Streetlights",
+    status:
+        "New Launch",
 
-                "High Growth Corridor"
+    img:
+        "images/project-2.jpg",
 
-            ]
+    video:
+        "images/castle.mp4",
 
-        },
+    desc:
+        "Castle Grande is a thoughtfully planned premium residential community at Vellakinar, Vattamalaipalayam in Coimbatore. The project combines excellent connectivity, quality infrastructure, and a peaceful environment, offering a modern, comfortable, and secure lifestyle for homeowners and investors.",
+
+    highlights: [
+
+        "2 BHK Houses Starting from ₹79 Lakhs*",
+
+        "3 BHK Houses Starting from ₹98 Lakhs*",
+
+        "Grand Entrance",
+
+        "30' & 33' Feet Tar Roads",
+
+        "Solar Street Lights",
+
+        "Storm Water Drainage",
+
+        "24/7 Security",
+
+        "Individual Pipe Lines",
+
+        "Walking Track",
+
+        "Kids' Play Area",
+
+        "CCTV Live Tracking",
+
+        "Solar Electric Fencing",
+
+        "Vinayagar Temple",
+
+        "Avenue Plantation",
+
+        "Drip Irrigation",
+
+        "Compound Wall",
+
+        "Security Gate"
+
+    ]
+
+},
 
 
         "3": {
@@ -582,14 +627,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 <div class="project-modal-image-wrapper">
 
-                    <img
-                        src="${data.img}"
-                        alt="${data.name}"
-                        class="project-modal-image"
-                    >
+    ${
+        data.video
+        ? `
+            <video
+                class="project-modal-video"
+                controls
+                autoplay
+                muted
+                playsinline
+                preload="metadata"
+            >
+                <source
+                    src="${data.video}"
+                    type="video/mp4"
+                >
+                Your browser does not support the video tag.
+            </video>
+        `
+        : `
+            <img
+                src="${data.img}"
+                alt="${data.name}"
+                class="project-modal-image"
+                loading="lazy"
+            >
+        `
+    }
 
-                </div>
-
+</div>
 
                 <!-- CONTENT -->
 
